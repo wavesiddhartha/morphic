@@ -1,0 +1,219 @@
+/* Default Dark Mode (Cocoa Carbon Black / Obsidian) variables */
+:root {
+  --bg: #191919;
+  --bg-secondary: #252422;
+  --card-bg: #252422;
+  
+  --border-light: #2C2A29;
+  --border: #32302E;
+  --border-dark: #3E3B39;
+  --border-hover: #504C49;
+  
+  --btn-hover: #2C2A29;
+  --btn-active: #3E3B39;
+  
+  --text-primary: #F9F6F0;
+  --text-secondary: #C5C2BC;
+  --text-muted: #8B8882;
+
+  --accent: #E57E50;
+  --accent-hover: #cc6c41;
+  --accent-rgb: 229, 126, 80;
+  --accent-light: rgba(229, 126, 80, 0.08);
+  
+  --command-bar-bg: #1F1F1F;
+  
+  --success: #22c55e;
+  --error: #ef4444;
+  --info: #3b82f6;
+  --white: #ffffff;
+  
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-mono: 'Fira Code', "Menlo", "SFMono-Regular", monospace;
+
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Light Mode Overrides (Warm Sand/Cream) */
+html.light {
+  --bg: #F9F6F0;
+  --bg-secondary: #EBE5DA;
+  --card-bg: #ffffff;
+  
+  --border-light: #EAE3D8;
+  --border: #E3DBD0;
+  --border-dark: #D4CAB9;
+  --border-hover: #AAA092;
+  
+  --btn-hover: #E1DACE;
+  --btn-active: #D2CAB9;
+  
+  --text-primary: #191919;
+  --text-secondary: #5C5954;
+  --text-muted: #9E988F;
+
+  --accent: #E05E3F;
+  --accent-hover: #c44f33;
+  --accent-rgb: 224, 94, 63;
+  --accent-light: rgba(224, 94, 63, 0.08);
+  
+  --command-bar-bg: #ffffff;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg);
+  color: var(--text-primary);
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Font helpers */
+.font-sans {
+  font-family: var(--font-sans) !important;
+}
+.font-serif {
+  font-family: var(--font-serif) !important;
+}
+.font-mono {
+  font-family: var(--font-mono) !important;
+}
+
+/* Editorial underline styling */
+.editorial-underline {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+/* Sizing scale (font sizes strictly) */
+.fs-9 {
+  font-size: 9px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.fs-10 {
+  font-size: 10px;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.fs-11 {
+  font-size: 11px;
+  font-family: var(--font-sans);
+  font-weight: 500;
+}
+
+.fs-11-sans {
+  font-size: 11px;
+  font-family: var(--font-sans);
+}
+
+.fs-12 {
+  font-size: 12px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+
+.fs-13 {
+  font-size: 13.5px;
+  font-family: var(--font-serif);
+  line-height: 1.5;
+}
+
+.fs-14 {
+  font-size: 15px;
+  font-family: var(--font-serif);
+  line-height: 1.5;
+}
+
+.fs-16 {
+  font-size: 19px;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.fs-18 {
+  font-size: 24px;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.fs-20 {
+  font-size: 32px;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* Hide scrollbars globally */
+* {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE 10+ */
+}
+*::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+/* Form Resets */
+input, select, textarea, button {
+  font-family: inherit;
+  font-size: inherit;
+  box-sizing: border-box;
+}
+
+/* Active Press Scaling helper */
+.active-press {
+  transition: transform 0.1s ease;
+}
+.active-press:active {
+  transform: scale(0.90) !important;
+}
+
+/* Live Dot pulse animation */
+.live-dot {
+  position: relative;
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--success);
+}
+.live-dot::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: var(--success);
+  animation: liveDotPulse 3.8s infinite ease-in-out;
+}
+@keyframes liveDotPulse {
+  0% { transform: scale(0.82); opacity: 0.65; }
+  50% { opacity: 0.3; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
